@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ♡</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Sacramento&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blush: #e8a0b4;
+    --rose: #d4788f;
+    --dusty: #c9927e;
+    --cream: #fdf0e2;
+    --latte: #e6c9a8;
+    --sage: #b5c4a1;
+    --soft-brown: #a67c6d;
+    --warm-white: #fef9f3;
+    --text: #5a3e36;
+  }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><text y='20' font-size='20'>♡</text></svg>") 12 12, auto;
+  }
+
+  /* Floating background hearts */
+  .bg-hearts {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .bg-heart {
+    position: absolute;
+    font-size: 1.2rem;
+    opacity: 0.15;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Container */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 40px 0 20px;
+  }
+
+  .header h1 {
+    font-family: 'Sacramento', cursive;
+    font-size: 3.5rem;
+    color: var(--rose);
+    margin-bottom: 4px;
+    text-shadow: 2px 2px 4px rgba(212, 120, 143, 0.2);
+  }
+
+  .header .subtitle {
+    font-size: 0.85rem;
+    color: var(--dusty);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Section cards */
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(166, 124, 109, 0.1);
+    border: 1px solid rgba(232, 160, 180, 0.15);
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--rose);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title .icon {
+    font-size: 1.3rem;
+  }
+
+  /* Cute button base */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+  }
+
+  .btn:active { transform: scale(0.95); }
+
+  .btn-pink {
+    background: linear-gradient(135deg, var(--blush), var(--rose));
+    color: white;
+    box-shadow: 0 4px 15px rgba(212, 120, 143, 0.3);
+  }
+
+  .btn-pink:hover {
+    box-shadow: 0 6px 20px rgba(212, 120, 143, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .btn-earthy {
+    background: linear-gradient(135deg, var(--latte), var(--dusty));
+    color: white;
+    box-shadow: 0 4px 15px rgba(201, 146, 126, 0.3);
+  }
+
+  .btn-earthy:hover {
+    box-shadow: 0 6px 20px rgba(201, 146, 126, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .btn-sage {
+    background: linear-gradient(135deg, var(--sage), #8faa7a);
+    color: white;
+    box-shadow: 0 4px 15px rgba(181, 196, 161, 0.3);
+  }
+
+  .btn-sage:hover {
+    box-shadow: 0 6px 20px rgba(181, 196, 161, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .btn-small {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+  }
+
+  /* ====== SECTION 1: Door / Entry ====== */
+  .entry-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #fdf0e2 0%, #f5d5c8 50%, #e8a0b4 100%);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+
+  .entry-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .entry-screen h2 {
+    font-family: 'Sacramento', cursive;
+    font-size: 3rem;
+    color: var(--rose);
+    margin-bottom: 8px;
+  }
+
+  .entry-screen p {
+    color: var(--soft-brown);
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+  }
+
+  .door-btn {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px dashed var(--rose);
+    background: white;
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    animation: doorPulse 2s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .door-btn:hover {
+    background: var(--blush);
+    border-style: solid;
+    transform: scale(1.1);
+  }
+
+  @keyframes doorPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212, 120, 143, 0.4); }
+    50% { box-shadow: 0 0 0 20px rgba(212, 120, 143, 0); }
+  }
+
+  .entry-sparkles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .sparkle {
+    position: absolute;
+    font-size: 1rem;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* ====== SECTION 2: Hug Counter ====== */
+  .hug-section { text-align: center; }
+
+  .hug-count {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--rose);
+    margin: 10px 0;
+    transition: transform 0.2s ease;
+  }
+
+  .hug-count.pop { transform: scale(1.3); }
+
+  .hug-btn {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #f7c5d0, var(--blush));
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 25px rgba(232, 160, 180, 0.4);
+    margin: 10px 0;
+  }
+
+  .hug-btn:hover { transform: scale(1.1); }
+  .hug-btn:active { transform: scale(0.9); }
+
+  .hug-msg {
+    font-size: 0.85rem;
+    color: var(--dusty);
+    min-height: 24px;
+    margin-top: 8px;
+    transition: opacity 0.3s ease;
+  }
+
+  .hug-burst {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.5rem;
+    z-index: 100;
+    animation: burstUp 1s ease-out forwards;
+  }
+
+  @keyframes burstUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-80px) scale(1.5); }
+  }
+
+  /* ====== SECTION 3: Compliment Generator ====== */
+  .compliment-box {
+    background: linear-gradient(135deg, #fef0f3, #fdf0e2);
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text);
+    transition: all 0.3s ease;
+  }
+
+  /* ====== SECTION 4: Love Jar ====== */
+  .jar-container {
+    position: relative;
+    width: 200px;
+    height: 240px;
+    margin: 0 auto 16px;
+  }
+
+  .jar {
+    width: 100%;
+    height: 100%;
+    border: 3px solid var(--latte);
+    border-radius: 0 0 30px 30px;
+    position: relative;
+    overflow: hidden;
+    background: rgba(255,255,255,0.6);
+  }
+
+  .jar-lid {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 20px;
+    background: var(--dusty);
+    border-radius: 6px;
+    z-index: 2;
+  }
+
+  .jar-note {
+    position: absolute;
+    width: 40px;
+    height: 30px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    z-index: 1;
+  }
+
+  .jar-note:hover { transform: scale(1.2) rotate(5deg); z-index: 3; }
+
+  .note-reveal {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    border: 1px dashed var(--blush);
+  }
+
+  /* ====== SECTION 6: Promise Cards ====== */
+  .promise-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .promise-card {
+    background: linear-gradient(135deg, #fef0f3, white);
+    border: 1px solid rgba(232, 160, 180, 0.2);
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .promise-card .front-icon { font-size: 1.8rem; margin-bottom: 6px; }
+  .promise-card .front-label { font-size: 0.75rem; color: var(--dusty); }
+
+  .promise-card .back-text {
+    display: none;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  .promise-card.flipped {
+    background: linear-gradient(135deg, #e8a0b4, #d4788f);
+    border-color: transparent;
+  }
+
+  .promise-card.flipped .front-icon,
+  .promise-card.flipped .front-label { display: none; }
+  .promise-card.flipped .back-text { display: block; color: white; }
+
+  /* ====== SECTION 7: Mood Picker ====== */
+  .mood-options {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 14px;
+  }
+
+  .mood-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid var(--latte);
+    background: white;
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .mood-btn:hover {
+    border-color: var(--rose);
+    transform: scale(1.15);
+  }
+
+  .mood-btn.selected {
+    border-color: var(--rose);
+    background: #fef0f3;
+    box-shadow: 0 0 15px rgba(212, 120, 143, 0.3);
+    transform: scale(1.15);
+  }
+
+  .mood-response {
+    text-align: center;
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--cream);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .mood-response.show { display: block; }
+
+  /* ====== SECTION 8: Scratch Card ====== */
+  .scratch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .scratch-card {
+    aspect-ratio: 1;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--blush), var(--dusty));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    color: white;
+    font-weight: 600;
+    transition: all 0.5s ease;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scratch-card::after {
+    content: '?';
+    font-size: 1.5rem;
+  }
+
+  .scratch-card.revealed {
+    background: white;
+    border: 2px solid var(--blush);
+    color: var(--text);
+  }
+
+  .scratch-card.revealed::after { content: none; }
+
+  .scratch-card .reward {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .scratch-card.revealed .reward { display: flex; }
+  .scratch-card .reward .emoji { font-size: 1.6rem; }
+  .scratch-card .reward .label { font-size: 0.65rem; font-weight: 600; text-align: center; }
+
+  .scratch-msg {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--dusty);
+    min-height: 20px;
+  }
+
+  /* ====== SECTION 10: Wish Dandelion ====== */
+  .dandelion-area {
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .dandelion-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--latte);
+    border-radius: 12px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    outline: none;
+    transition: border-color 0.3s ease;
+    background: white;
+    color: var(--text);
+  }
+
+  .dandelion-input:focus { border-color: var(--blush); }
+
+  .dandelion-input::placeholder { color: var(--latte); }
+
+  .wish-validation {
+    font-size: 0.8rem;
+    color: var(--dusty);
+    margin-bottom: 10px;
+    min-height: 20px;
+  }
+
+  .wish-list {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .wish-item {
+    background: linear-gradient(135deg, #fef0f3, #fdf0e2);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: wishIn 0.5s ease;
+  }
+
+  @keyframes wishIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .flying-wish {
+    position: fixed;
+    font-size: 1rem;
+    z-index: 100;
+    pointer-events: none;
+    animation: flyAway 2s ease-out forwards;
+  }
+
+  @keyframes flyAway {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-300px) scale(0.3) rotate(30deg); }
+  }
+
+  /* ====== SECTION 12: Music Mood ====== */
+  .playlist-cards {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .playlist-card {
+    flex: 0 0 130px;
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+  }
+
+  .playlist-card:hover { transform: translateY(-3px); }
+  .playlist-card.selected { border-color: var(--rose); transform: scale(1.05); }
+
+  .playlist-card .pl-emoji { font-size: 2rem; margin-bottom: 6px; }
+  .playlist-card .pl-name { font-size: 0.78rem; font-weight: 600; }
+  .playlist-card .pl-vibe { font-size: 0.7rem; margin-top: 4px; }
+
+  .now-playing {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 12px;
+    text-align: center;
+    display: none;
+    font-size: 0.85rem;
+  }
+
+  .now-playing.show { display: block; }
+
+  .music-bars {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    margin-bottom: 8px;
+    height: 20px;
+    align-items: flex-end;
+  }
+
+  .music-bar {
+    width: 4px;
+    background: var(--rose);
+    border-radius: 2px;
+    animation: musicBounce 0.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes musicBounce {
+    from { height: 4px; }
+    to { height: 20px; }
+  }
+
+  /* ====== SECTION 13: Countdown Timer ====== */
+  .countdown-display {
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .countdown-label {
+    font-size: 0.85rem;
+    color: var(--dusty);
+    margin-bottom: 10px;
+  }
+
+  .countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .timer-unit {
+    text-align: center;
+  }
+
+  .timer-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--rose);
+    background: #fef0f3;
+    border-radius: 12px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+
+  .timer-label {
+    font-size: 0.65rem;
+    color: var(--dusty);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .countdown-input-area {
+    margin-bottom: 14px;
+  }
+
+  .countdown-input-area label {
+    font-size: 0.85rem;
+    color: var(--dusty);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .countdown-input-area input[type="date"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid var(--latte);
+    border-radius: 12px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    color: var(--text);
+    background: white;
+  }
+
+  .countdown-input-area input[type="date"]:focus { border-color: var(--blush); }
+
+  .countdown-validation {
+    font-size: 0.8rem;
+    min-height: 18px;
+    margin-top: 4px;
+  }
+
+  /* ====== SECTION 14: Virtual Garden ====== */
+  .garden-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .garden-plot {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: #e8dcc8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px dashed rgba(166, 124, 109, 0.3);
+    position: relative;
+  }
+
+  .garden-plot:hover { background: #e0d2bc; }
+
+  .garden-plot.planted {
+    background: #eef5e6;
+    border-style: solid;
+    border-color: var(--sage);
+    animation: plantGrow 0.5s ease;
+  }
+
+  @keyframes plantGrow {
+    from { transform: scale(0.5); }
+    to { transform: scale(1); }
+  }
+
+  .garden-status {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--dusty);
+  }
+
+  /* ====== Love Letter ====== */
+  .letter-paper {
+    background: linear-gradient(to bottom, #fef9f3, #fdf0e2);
+    border: 1px solid var(--latte);
+    border-radius: 4px;
+    padding: 24px 20px;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    position: relative;
+    box-shadow: 2px 3px 10px rgba(166, 124, 109, 0.1);
+  }
+
+  .letter-paper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      rgba(212, 120, 143, 0.08) 28px
+    );
+    pointer-events: none;
+  }
+
+  .letter-paper p { margin-bottom: 12px; }
+
+  .letter-sign {
+    text-align: right;
+    font-family: 'Sacramento', cursive;
+    font-size: 1.8rem;
+    color: var(--rose);
+    margin-top: 10px;
+  }
+
+  /* ====== Footer ====== */
+  .footer {
+    text-align: center;
+    padding: 30px 0 20px;
+    color: var(--dusty);
+    font-size: 0.8rem;
+  }
+
+  .footer .heart-beat {
+    display: inline-block;
+    animation: heartbeat 1.2s ease-in-out infinite;
+    font-size: 1.2rem;
+    color: var(--rose);
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.3); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.2); }
+  }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    top: -10px;
+    z-index: 200;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(0) rotate(0); }
+    100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+  }
+
+  /* General animations */
+  .fade-in {
+    animation: fadeIn 0.6s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 400px) {
+    .header h1 { font-size: 2.8rem; }
+    .promise-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .scratch-grid { gap: 8px; }
+    .garden-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background floating hearts -->
+<div class="bg-hearts" id="bgHearts"></div>
+
+<!-- Entry Screen -->
+<div class="entry-screen" id="entryScreen">
+  <div class="entry-sparkles" id="entrySparkles"></div>
+  <h2>Psst, Yannah...</h2>
+  <p>May surprise ako for you hihi</p>
+  <button class="door-btn" id="doorBtn" onclick="openDoor()">
+    🫧
+  </button>
+  <p style="margin-top: 16px; font-size: 0.8rem; color: var(--dusty);">tap mo na yan hehe</p>
+</div>
+
+<!-- Main Content -->
+<div class="container" id="mainContent" style="display:none;">
+
+  <!-- Header -->
+  <div class="header fade-in">
+    <h1>For You</h1>
+    <div class="subtitle">made with so much love</div>
+  </div>
+
+  <!-- 1. Hug Counter -->
+  <div class="card fade-in hug-section">
+    <div class="card-title"><span class="icon">🫰</span> Virtual Hug Counter</div>
+    <p style="font-size:0.85rem; color:var(--dusty); margin-bottom:10px;">Pindot ka lang, may yakap na agad!</p>
+    <div class="hug-count" id="hugCount">0</div>
+    <button class="hug-btn" id="hugBtn" onclick="sendHug()">🫶</button>
+    <div class="hug-msg" id="hugMsg"></div>
+  </div>
+
+  <!-- 3. Notes Jar -->
+  <div class="card fade-in">
+    <div class="card-title"><span class="icon">🐚</span> Little Notes Jar</div>
+    <p style="font-size:0.85rem; color:var(--dusty); margin-bottom:14px;">I-tap mo yung mga papel sa jar hehe</p>
+    <div class="jar-container" id="jarContainer">
+      <div class="jar-lid"></div>
+      <div class="jar" id="loveJar"></div>
+    </div>
+    <div class="note-reveal" id="noteReveal">Tap a note from the jar 🪶</div>
+  </div>
+
+  <!-- 5. Promise Cards -->
+  <div class="card fade-in">
+    <div class="card-title"><span class="icon">🎀</span> Things I Want You To Know</div>
+    <p style="font-size:0.85rem; color:var(--dusty); margin-bottom:14px;">Tap each card para ma-reveal hehe</p>
+    <div class="promise-grid" id="promiseGrid"></div>
+  </div>
+
+  <!-- 7. Scratch to Reveal -->
+  <div class="card fade-in">
+    <div class="card-title"><span class="icon">🪩</span> Scratch & Reveal Rewards</div>
+    <p style="font-size:0.85rem; color:var(--dusty); margin-bottom:14px;">Pumili ka ng tatlo, baka may jackpot ka!</p>
+    <div class="scratch-grid" id="scratchGrid"></div>
+    <div class="scratch-msg" id="scratchMsg"></div>
+  </div>
+
+  <!-- 8. Wish Dandelion -->
+  <div class="card fade-in">
+    <div class="card-title"><span class="icon">🪶</span> Wish Dandelion</div>
+    <p style="font-size:0.85rem; color:var(--dusty); margin-bottom:14px;">I-type mo wish mo tapos i-blow mo na!</p>
+    <div class="dandelion-area">
+      <input type="text" class="dandelion-input" id="wishInput" placeholder="Type your wish here..." maxlength="100" oninput="validateWish()">
+      <div class="wish-validation" id="wishValidation"></div>
+      <button class="btn btn-sage" onclick="makeWish()">Blow the Dandelion 🍃</button>
+      <div class="wish-list" id="wishList"></div>
+    </div>
+  </div>
+
+  <!-- 11. Countdown -->
+  <div class="card fade-in">
+    <div class="card-title"><span class="icon">🕯️</span> Countdown to Next Hangout!</div>
+    <div class="countdown-input-area">
+      <label>Kailan tayo magkikita?</label>
+      <input type="date" id="countdownDate" onchange="startCountdown()">
+      <div class="countdown-validation" id="countdownValidation"></div>
+    </div>
+    <div class="countdown-display" id="countdownDisplay" style="display:none;">
+      <div class="countdown-label" id="countdownLabel">Konti nalang... excited na ko!</div>
+      <div class="countdown-timer" id="countdownTimer"></div>
+    </div>
+  </div>
+
+  <!-- 12. Virtual Garden -->
+  <div class="card fade-in">
+    <div class="card-title"><span class="icon">🪻</span> Our Little Garden</div>
+    <p style="font-size:0.85rem; color:var(--dusty); margin-bottom:14px;">Tap to plant! Puno-punuin natin ng flowers yan hehe</p>
+    <div class="garden-grid" id="gardenGrid"></div>
+    <div class="garden-status" id="gardenStatus">Tap the plots to grow our garden 🏵️</div>
+  </div>
+
+  <!-- 14. Validation Letter -->
+  <div class="card fade-in">
+    <div class="card-title"><span class="icon">🕊️</span> Before You Go, Read This</div>
+    <div class="letter-paper">
+      <p>Hi Yanna,</p>
+      <p>Ginawa ko 'to for you not because I have to, but because I genuinely want to see you smile. You deserve thoughtful things, soft moments, and someone who sees your worth without you having to prove anything. Hindi ka extra effort. Ikaaaw yung tipo na kusang ginagawan ng effort.</p>
+      <p>I'm really glad I met you. And I hope you always remember that you deserve joy, peace, and the kind of love that feels safe and steady. I'm here, not out of convenience, but because I choose to stay.</p>
+      <p>Kahit pa di mo ako kausapin or di ka magreact to these kind of things, I don't care. Basta masaya ka. Okay na yun!</p>
+      <div class="letter-sign">From Marky ♡</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span class="heart-beat">♡</span>
+    <p style="margin-top:8px;">Made just for you, kasi you're kinda special ngl.</p>
+    <p style="font-size:0.7rem; margin-top:4px; opacity:0.6;">tap everything hehe wag mahiya</p>
+  </div>
+
+</div>
+
+<script>
+// ====== Background Hearts ======
+function createBgHearts() {
+  const container = document.getElementById('bgHearts');
+  const emojis = ['🫧', '🦋', '🪷', '🍃', '🕊️', '🎀', '🐚'];
+  for (let i = 0; i < 15; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'bg-heart';
+    heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+    heart.style.animationDelay = Math.random() * 10 + 's';
+    heart.style.fontSize = (0.8 + Math.random() * 0.8) + 'rem';
+    container.appendChild(heart);
+  }
+}
+createBgHearts();
+
+// ====== Entry Sparkles ======
+function createSparkles() {
+  const container = document.getElementById('entrySparkles');
+  const sparkles = ['🪄', '🫧', '🦋', '🐚', '🕊️'];
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 2 + 's';
+    container.appendChild(s);
+  }
+}
+createSparkles();
+
+// ====== Open Door ======
+function openDoor() {
+  burstConfetti();
+  setTimeout(() => {
+    document.getElementById('entryScreen').classList.add('hidden');
+    document.getElementById('mainContent').style.display = 'block';
+  }, 400);
+}
+
+// ====== Confetti ======
+function burstConfetti() {
+  const colors = ['#e8a0b4', '#d4788f', '#c9927e', '#b5c4a1', '#e6c9a8', '#f7c5d0'];
+  const shapes = ['🫧', '🦋', '🪷', '🎀', '🍃'];
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.color = colors[Math.floor(Math.random() * colors.length)];
+    c.style.fontSize = (0.8 + Math.random() * 1) + 'rem';
+    c.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    c.style.animationDelay = Math.random() * 0.5 + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+// ====== HUG COUNTER ======
+let hugCount = 0;
+const hugMessages = [
+  "Aww, naramdaman ko yan! 🫰",
+  "Isa pa nga! Kulang pa yan hehe",
+  "Grabe naman, nakakagood vibes ka 🩷",
+  "Virtual hugs are valid okay!!",
+  "This is so wholesome, isa pa! 🫶",
+  "Ayan, complete na araw ko haha!",
+  "Best hugger award goes to you!",
+  "Ayieee lambing levels: max hehe",
+  "Nakakatuwa ka talaga, isa pa!",
+  "Hug overload! Pero G lang haha 🦢",
+  "AHHHH ang sweet mo naman!",
+  "Sige pa, di naman ako magco-complain hehe",
+  "Sending 100x hugs back to you!!! 🫰🫰🫰",
+  "Ang saya naman nito, wag ka titigil!",
+  "Record breaking hugger ka na!!!"
+];
+
+function sendHug() {
+  hugCount++;
+  const el = document.getElementById('hugCount');
+  el.textContent = hugCount;
+  el.classList.add('pop');
+  setTimeout(() => el.classList.remove('pop'), 200);
+
+  const msg = hugMessages[Math.min(hugCount - 1, hugMessages.length - 1)];
+  document.getElementById('hugMsg').textContent = msg;
+
+  // Burst emoji
+  const btn = document.getElementById('hugBtn');
+  const rect = btn.getBoundingClientRect();
+  for (let i = 0; i < 3; i++) {
+    const burst = document.createElement('div');
+    burst.className = 'hug-burst';
+    burst.textContent = ['🩷', '🫰', '🦋', '🫶', '🫧'][Math.floor(Math.random() * 5)];
+    burst.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 60) + 'px';
+    burst.style.top = (rect.top) + 'px';
+    document.body.appendChild(burst);
+    setTimeout(() => burst.remove(), 1000);
+  }
+
+  if (hugCount === 10) burstConfetti();
+  if (hugCount === 25) burstConfetti();
+  if (hugCount === 50) {
+    burstConfetti();
+    document.getElementById('hugMsg').textContent = "50 HUGS!!! Grabe ka na talaga, ang sweet mo naman!! 🩷🩷🩷";
+  }
+}
+
+// ====== LOVE JAR ======
+const jarNotes = [
+  "First time kita nakausap, ang gaan mo kausap agad. Rare yun.",
+  "Naaalala ko nung nag-tawanan tayo about nothing. Best feeling.",
+  "Hindi ko alam bakit pero ang dali kausap, parang matagal na kitang kilala",
+  "Kahit walang topic, okay lang. Comfortable silence hits different with you",
+  "Minsan naiisip kita randomly tapos napapangiti na lang ako haha",
+  "Thank you for always being genuine. Ang refreshing mo kausap",
+  "You make ordinary conversations feel special, alam mo ba yun?",
+  "Ang swerte ng mga tao sa circle mo kasi ang ganda ng energy mo",
+  "Sana lagi tayong ganito, walang pressure, masaya lang",
+  "I really like talking to you. Like, genuinely. No cap."
+];
+
+function initLoveJar() {
+  const jar = document.getElementById('loveJar');
+  const colors = ['#f7c5d0', '#e8a0b4', '#e6c9a8', '#b5c4a1', '#fdf0e2', '#d4c4b0', '#f0d5c9', '#c9d4bc', '#e0b8a8', '#dbc1d0'];
+  const emojis = ['🐚', '🦋', '🪷', '🎐', '🍃', '🕊️', '🎀', '🩷', '🫧', '🪻'];
+
+  jarNotes.forEach((note, i) => {
+    const noteEl = document.createElement('div');
+    noteEl.className = 'jar-note';
+    noteEl.style.background = colors[i % colors.length];
+    noteEl.textContent = emojis[i % emojis.length];
+
+    // Position them scattered in the jar
+    const col = i % 4;
+    const row = Math.floor(i / 4);
+    noteEl.style.left = (10 + col * 42 + (Math.random() * 10 - 5)) + 'px';
+    noteEl.style.bottom = (10 + row * 48 + (Math.random() * 10 - 5)) + 'px';
+    noteEl.style.transform = `rotate(${(Math.random() - 0.5) * 30}deg)`;
+
+    noteEl.onclick = () => {
+      document.getElementById('noteReveal').textContent = note;
+      document.getElementById('noteReveal').style.background = colors[i % colors.length] + '40';
+      noteEl.style.transform = `rotate(${(Math.random() - 0.5) * 30}deg) scale(1.3)`;
+      setTimeout(() => noteEl.style.transform = `rotate(${(Math.random() - 0.5) * 30}deg)`, 300);
+    };
+
+    jar.appendChild(noteEl);
+  });
+}
+initLoveJar();
+
+// ====== PROMISE CARDS ======
+const promises = [
+  { icon: '🌕', label: 'Late Night', text: 'I will always make time for late night convos, kahit antok na ko hehe' },
+  { icon: '🍡', label: 'I Care', text: 'Pag need mo ng kahit ano, sabihin mo lang. I will always show up for you.' },
+  { icon: '🕊️', label: 'Comfort', text: 'Pag bad day mo, safe space ako. No judgement.' },
+  { icon: '🫰', label: 'Tawa', text: 'I will keep making you laugh. Kahit corny, basta ngumiti ka!' },
+  { icon: '🎐', label: 'Replies', text: 'Di kita i-seen zone ever. Fast reply always (unless tulog sorry haha)' },
+  { icon: '🦋', label: 'Support', text: 'Whatever goals mo, I will be your loudest cheerer. Go lang!' },
+  { icon: '🫖', label: 'Quality Time', text: 'Kahit coffee lang or short call, I will always show up for you.' },
+  { icon: '🪷', label: 'Consistency', text: 'Hindi ako yung biglang mawawala. I will stay consistent, promise.' }
+];
+
+function initPromises() {
+  const grid = document.getElementById('promiseGrid');
+  promises.forEach((p) => {
+    const card = document.createElement('div');
+    card.className = 'promise-card';
+    card.innerHTML = `
+      <div class="front-icon">${p.icon}</div>
+      <div class="front-label">${p.label}</div>
+      <div class="back-text">${p.text}</div>
+    `;
+    card.onclick = () => card.classList.toggle('flipped');
+    grid.appendChild(card);
+  });
+}
+initPromises();
+
+// ====== SCRATCH CARDS ======
+const scratchRewards = [
+  { emoji: '🫶', label: 'Big Hug' },
+  { emoji: '🍡', label: 'Ice Cream Date' },
+  { emoji: '🪶', label: 'Head Pats' },
+  { emoji: '🎠', label: 'Movie Night' },
+  { emoji: '🦢', label: 'Extra Love' },
+  { emoji: '🫖', label: 'Milk Tea Date' },
+  { emoji: '🎐', label: 'Late Night Call' },
+  { emoji: '🪩', label: 'Valo Session' },
+  { emoji: '🩷', label: 'JACKPOT! All of the above!' }
+];
+
+let scratchCount = 0;
+
+function initScratch() {
+  const grid = document.getElementById('scratchGrid');
+  // Shuffle rewards
+  const shuffled = [...scratchRewards].sort(() => Math.random() - 0.5);
+  shuffled.forEach((reward) => {
+    const card = document.createElement('div');
+    card.className = 'scratch-card';
+    card.innerHTML = `<div class="reward"><div class="emoji">${reward.emoji}</div><div class="label">${reward.label}</div></div>`;
+    card.onclick = () => {
+      if (!card.classList.contains('revealed')) {
+        card.classList.add('revealed');
+        scratchCount++;
+        if (reward.label.includes('JACKPOT')) {
+          document.getElementById('scratchMsg').textContent = "OMG JACKPOT KA!! Claim mo lahat ha!! 🪩🩷";
+          burstConfetti();
+        } else {
+          const msgs = [
+            `Nice! ${reward.label} mo yan, claim mo ha!`,
+            `Ohhh ${reward.label}!! Sige redeem mo anytime hehe`,
+            `${reward.label}! Noted yan, wag mong kalimutan ha 🩷`
+          ];
+          document.getElementById('scratchMsg').textContent = msgs[Math.floor(Math.random() * msgs.length)];
+        }
+        if (scratchCount === 9) {
+          document.getElementById('scratchMsg').textContent = "Lahat na-reveal mo! Sige claim mo lahat yan, wala akong tatawagin na void haha 🦋";
+          burstConfetti();
+        }
+      }
+    };
+    grid.appendChild(card);
+  });
+}
+initScratch();
+
+// ====== WISH DANDELION ======
+const wishes = [];
+
+function validateWish() {
+  const val = document.getElementById('wishInput').value.trim();
+  const el = document.getElementById('wishValidation');
+  if (val.length === 0) {
+    el.textContent = '';
+    el.style.color = 'var(--dusty)';
+  } else if (val.length < 3) {
+    el.textContent = "Huy, kulang pa yan! Dagdagan mo naman hehe 🫠";
+    el.style.color = 'var(--dusty)';
+  } else if (val.length > 80) {
+    el.textContent = "Ang haba naman! Pero sige, mas maraming wish, mas maraming blessings 🩷";
+    el.style.color = 'var(--sage)';
+  } else {
+    el.textContent = "Ayun, gandang wish naman yan! 🪄";
+    el.style.color = 'var(--sage)';
+  }
+}
+
+function makeWish() {
+  const input = document.getElementById('wishInput');
+  const val = input.value.trim();
+  const vEl = document.getElementById('wishValidation');
+
+  if (!val) {
+    vEl.textContent = "Nako, wala ka pang wish! Type mo muna bago i-blow 🍃";
+    vEl.style.color = 'var(--rose)';
+    input.focus();
+    return;
+  }
+  if (val.length < 3) {
+    vEl.textContent = "Masyadong maikli naman yan, lagyan mo pa ng konti! 🫠";
+    vEl.style.color = 'var(--rose)';
+    return;
+  }
+
+  // Fly away animation
+  for (let i = 0; i < 5; i++) {
+    const fly = document.createElement('div');
+    fly.className = 'flying-wish';
+    fly.textContent = ['🪶', '🫧', '🍃', '🕊️', '🦋'][i];
+    fly.style.left = (30 + Math.random() * 40) + 'vw';
+    fly.style.top = '50vh';
+    fly.style.animationDelay = (i * 0.15) + 's';
+    document.body.appendChild(fly);
+    setTimeout(() => fly.remove(), 2500);
+  }
+
+  wishes.push(val);
+  const list = document.getElementById('wishList');
+  const item = document.createElement('div');
+  item.className = 'wish-item';
+  item.innerHTML = `<span>🪷</span> ${val}`;
+  list.prepend(item);
+
+  input.value = '';
+  vEl.textContent = "Wish sent! Sana ma-grant lahat ng wishes mo 🪄🩷";
+  vEl.style.color = 'var(--sage)';
+}
+
+// ====== COUNTDOWN ======
+let countdownInterval = null;
+
+function startCountdown() {
+  const dateInput = document.getElementById('countdownDate');
+  const val = dateInput.value;
+  const vEl = document.getElementById('countdownValidation');
+  const display = document.getElementById('countdownDisplay');
+
+  if (!val) {
+    vEl.textContent = "Pumili ka muna ng date! Excited na ko eh 🫠";
+    vEl.style.color = 'var(--rose)';
+    display.style.display = 'none';
+    return;
+  }
+
+  const target = new Date(val + 'T00:00:00');
+  const now = new Date();
+
+  if (target <= now) {
+    vEl.textContent = "Ay past date na yan! Piliin mo yung future date naman 🕯️";
+    vEl.style.color = 'var(--rose)';
+    display.style.display = 'none';
+    return;
+  }
+
+  vEl.textContent = "Ayun! Set na set! Countdown mode on! 🩷";
+  vEl.style.color = 'var(--sage)';
+  display.style.display = 'block';
+
+  if (countdownInterval) clearInterval(countdownInterval);
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = target - now;
+
+    if (diff <= 0) {
+      document.getElementById('countdownLabel').textContent = "IT'S TODAY!! AHHH EXCITED!! 🪩🩷";
+      document.getElementById('countdownTimer').innerHTML = '<div style="font-size:2rem;">🪩 🩷 🪩</div>';
+      clearInterval(countdownInterval);
+      burstConfetti();
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('countdownTimer').innerHTML = `
+      <div class="timer-unit"><div class="timer-num">${days}</div><div class="timer-label">Days</div></div>
+      <div class="timer-unit"><div class="timer-num">${hours}</div><div class="timer-label">Hours</div></div>
+      <div class="timer-unit"><div class="timer-num">${mins}</div><div class="timer-label">Mins</div></div>
+      <div class="timer-unit"><div class="timer-num">${secs}</div><div class="timer-label">Secs</div></div>
+    `;
+
+    if (days === 0) {
+      document.getElementById('countdownLabel').textContent = "BUKAS NA?! AHHHH 🫧🩷";
+    } else if (days <= 3) {
+      document.getElementById('countdownLabel').textContent = "Ang lapit na! Di ako mapakali hehe 🦋";
+    } else {
+      document.getElementById('countdownLabel').textContent = "Konti nalang... excited na ko! 🪷";
+    }
+  }
+
+  updateCountdown();
+  countdownInterval = setInterval(updateCountdown, 1000);
+}
+
+// ====== VIRTUAL GARDEN ======
+const gardenPlants = ['🪷', '🏵️', '🪻', '💐', '🌸', '🌺', '🌷', '🌼', '🪷', '🏵️', '🪻', '💐', '🌸', '🌺', '🌷', '🌼'];
+let plantedCount = 0;
+const totalPlots = 16;
+
+function initGarden() {
+  const grid = document.getElementById('gardenGrid');
+  for (let i = 0; i < totalPlots; i++) {
+    const plot = document.createElement('div');
+    plot.className = 'garden-plot';
+    plot.onclick = () => plantFlower(plot, i);
+    grid.appendChild(plot);
+  }
+}
+
+function plantFlower(plot, idx) {
+  if (plot.classList.contains('planted')) return;
+
+  plot.classList.add('planted');
+  plot.textContent = gardenPlants[idx % gardenPlants.length];
+  plantedCount++;
+
+  const status = document.getElementById('gardenStatus');
+  if (plantedCount === totalPlots) {
+    status.textContent = "FULL GARDEN!! Grabe ang ganda, you did that! 🪷🩷";
+    burstConfetti();
+  } else if (plantedCount > totalPlots / 2) {
+    status.textContent = `${plantedCount}/${totalPlots} planted! Halos puno na, tuloy mo lang! 🌿`;
+  } else {
+    const msgs = [
+      "Nice! Tumutubo na ang garden natin 🪻",
+      "Ayan! Ang ganda ng tinatanim mo 🏵️",
+      "Keep going, mas marami mas maganda! 🪷",
+      "Blooming just like you hehe 🦋"
+    ];
+    status.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+  }
+}
+
+initGarden();
+
+</script>
+</body>
+</html>
